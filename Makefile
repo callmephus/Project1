@@ -1,8 +1,3 @@
-# Simple cross-platform Makefile for the project
-# - Builds all .cpp files in src/
-# - Uses headers from inc/
-# - Tries pkg-config for SDL2, falls back to common flags
-
 CXX := g++
 SRC_DIR := src
 INC_DIR := inc
@@ -12,7 +7,6 @@ BIN := game
 SOURCES := $(wildcard $(SRC_DIR)/*.cpp)
 OBJECTS := $(patsubst $(SRC_DIR)/%.cpp,$(OBJ_DIR)/%.o,$(SOURCES))
 
-# Try pkg-config first (common on Linux/macOS and MSYS2/MinGW if pkg-config installed)
 PKG_CFLAGS := $(shell pkg-config --cflags sdl2 SDL2_image SDL2_mixer SDL2_ttf 2>/dev/null)
 PKG_LIBS := $(shell pkg-config --libs sdl2 SDL2_image SDL2_mixer SDL2_ttf 2>/dev/null)
 
